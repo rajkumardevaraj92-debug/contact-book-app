@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact Book</title>
+</head>
+
+<body>
+
+<h2>Contact Book</h2>
+
+<input id="name" placeholder="Name">
+<input id="phone" placeholder="Phone">
+
+<button onclick="addContact()">Add</button>
+
+<ul id="list"></ul>
+
+<script>
+
+async function addContact(){
+    let name=document.getElementById("name").value
+    let phone=document.getElementById("phone").value
+
+    await fetch("http://18.190.153.48:5000/contacts",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({name,phone})
+    })
+
+    loadContacts()
+}
+
+async function loadContacts(){
+    let res=await fetch("http://18.190.153.48:5000/contacts")
+    let data=await res.json()
+
+    let list=document.getElementById("list")
+    list.innerHTML=""
+
+    data.forEach(c=>{
+        list.innerHTML+=`<li>${c.name} - ${c.phone}</li>`
+    })
+}
+
+loadContacts()
+
+</script>
+
+</body>
+</html>
